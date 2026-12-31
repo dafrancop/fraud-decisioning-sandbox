@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Fraud Decisioning SIT",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "SIT Gate",
+      "item": [
+        {
+          "name": "Data-driven fraud decision",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const expectedKey = pm.iterationData.get(\"expected_key\");",
+                  "const expectedValue = pm.iterationData.get(\"expected_value\");",
+                  "const maxMs = Number(pm.iterationData.get(\"max_ms\"));",
+                  "",
+                  "// Verify the contract outcome for this CSV row.",
+                  "pm.test(\"Expected HTTP status\", function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "pm.test(\"Expected response value\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(String(response[expectedKey])).to.eql(expectedValue);",
+                  "});",
+                  "",
+                  "// Keep a simple latency gate for the customer sandbox.",
+                  "pm.test(\"Response time is within the SIT target\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(maxMs);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "awsv4",
+              "awsv4": [
+                {
+                  "key": "accessKey",
+                  "value": "{{AWS_ACCESS_KEY_ID}}",
+                  "type": "string"
+                },
+                {
+                  "key": "secretKey",
+                  "value": "{{AWS_SECRET_ACCESS_KEY}}",
+                  "type": "string"
+                },
+                {
+                  "key": "region",
+                  "value": "us-east-1",
+                  "type": "string"
+                },
+                {
+                  "key": "service",
+                  "value": "lambda",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "string"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{request_body}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{FUNCTION_URL}}"
+          }
+        }
+      ]
+    }
+  ]
+}

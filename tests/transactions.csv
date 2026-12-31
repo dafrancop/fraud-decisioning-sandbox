@@ -1,0 +1,5 @@
+transaction_id,amount_minor,currency,origin_country,destination_country
+BATCH-001,500000,COP,CO,CO
+BATCH-002,1500000,COP,CO,CO
+BATCH-003,7000000,COP,CO,US
+BATCH-004,,COP,CO,CO

@@ -1,0 +1,16 @@
+case_id,request_body,expected_status,expected_key,expected_value,max_ms
+SIT-001,"{""transaction_id"":""T01"",""amount_minor"":999999,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",200,decision,APPROVE,2000
+SIT-002,"{""transaction_id"":""T02"",""amount_minor"":1000000,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",200,decision,REVIEW,2000
+SIT-003,"{""transaction_id"":""T03"",""amount_minor"":250000,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""US""}",200,decision,REVIEW,2000
+SIT-004,null,400,error_code,INVALID_BODY,2000
+SIT-005,"{""transaction_id"":""T05"",""amount_minor"":-1,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",400,error_code,INVALID_AMOUNT,2000
+SIT-006,"{""transaction_id"":""T06"",""amount_minor"":0,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",400,error_code,INVALID_AMOUNT,2000
+SIT-007,"{""transaction_id"":""T07"",""amount_minor"":NaN,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",400,error_code,INVALID_JSON,2000
+SIT-008,"{""transaction_id"":""T08"",""amount_minor"":Infinity,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",400,error_code,INVALID_JSON,2000
+SIT-009,"{""transaction_id"":""T09"",""amount_minor"":100,""currency"":""COP"",""origin_country"":""co"",""destination_country"":""CO""}",400,error_code,INVALID_COUNTRY,2000
+SIT-010,"{""transaction_id"":""T10"",""amount_minor"":100,""currency"":""COP"",""origin_country"":""ZZ"",""destination_country"":""CO""}",400,error_code,INVALID_COUNTRY,2000
+SIT-011,"{""transaction_id"":""T11"",""amount_minor"":100,""currency"":""cop"",""origin_country"":""CO"",""destination_country"":""CO""}",400,error_code,INVALID_CURRENCY,2000
+SIT-012,"{""transaction_id"":""T12"",""amount_minor"":100,""currency"":""ZZZ"",""origin_country"":""CO"",""destination_country"":""CO""}",400,error_code,INVALID_CURRENCY,2000
+SIT-013,"{""transaction_id"":""T13"",""amount_minor"":100,""origin_country"":""CO"",""destination_country"":""CO""}",400,error_code,MISSING_FIELDS,2000
+SIT-014,"{""transaction_id"":""T14"",""amount_minor"":true,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",400,error_code,INVALID_AMOUNT,2000
+SIT-015,"{""transaction_id"":""T15"",""amount_minor"":7000000,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""US""}",200,decision,DECLINE,2000

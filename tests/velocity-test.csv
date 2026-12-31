@@ -1,0 +1,5 @@
+attempt,request_body,expected_status,expected_key,expected_value,max_ms
+1,"{""transaction_id"":""VEL-001"",""card_id"":""CARD-VELOCITY-002"",""amount_minor"":500000,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",200,reason_code,LOW_SIMULATED_RISK,2000
+2,"{""transaction_id"":""VEL-002"",""card_id"":""CARD-VELOCITY-002"",""amount_minor"":500000,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",200,reason_code,LOW_SIMULATED_RISK,2000
+3,"{""transaction_id"":""VEL-003"",""card_id"":""CARD-VELOCITY-002"",""amount_minor"":500000,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",200,reason_code,LOW_SIMULATED_RISK,2000
+4,"{""transaction_id"":""VEL-004"",""card_id"":""CARD-VELOCITY-002"",""amount_minor"":500000,""currency"":""COP"",""origin_country"":""CO"",""destination_country"":""CO""}",200,reason_code,VELOCITY_EXCEEDED,2000
